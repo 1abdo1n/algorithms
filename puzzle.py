@@ -1,10 +1,9 @@
 import heapq
 
 SIZE = 3
-GOAL = (1, 2, 3, 4, 5, 6, 7, 8, 0)  # 0 = الخانة الفاضية
+GOAL = (1, 2, 3, 4, 5, 6, 7, 8, 0) 
 
 def manhattan(state):
-    """h(n): مجموع بعد كل بلاطة عن مكانها الصح"""
     total = 0
     for i, tile in enumerate(state):
         if tile:
@@ -22,8 +21,8 @@ def neighbors(state):
             new = list(state)
             j = nr * SIZE + nc
             new[zero], new[j] = new[j], new[zero]
-            yield tuple(new), move  # اتجاه حركة الخانة الفاضية
-
+            yield tuple(new), move 
+            
 def solvable(state):
     tiles = [t for t in state if t]
     inversions = sum(a > b for i, a in enumerate(tiles) for b in tiles[i + 1:])
@@ -32,7 +31,7 @@ def solvable(state):
 def astar(start):
     if not solvable(start):
         return None
-    queue = [(manhattan(start), 0, start, [])]  # (f, g, state, moves)
+    queue = [(manhattan(start), 0, start, [])]
     best_g = {start: 0}
     while queue:
         _, g, state, moves = heapq.heappop(queue)
