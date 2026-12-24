@@ -1,7 +1,7 @@
 import heapq
 
-STATION_TIME = 2    # دقايق بين كل محطتين (تقديري)
-TRANSFER_TIME = 5   # دقايق التبديل (تقديري)
+STATION_TIME = 2
+TRANSFER_TIME = 5
 
 def s(text):
     return [x.strip() for x in text.split(",")]
@@ -11,13 +11,12 @@ L3 = s("Adly Mansour, El Haykestep, Omar Ibn El Khattab, Qubaa, Hesham Barakat, 
 LINES = {
     "1": s("Helwan, Ain Helwan, Helwan University, Wadi Hof, Hadayek Helwan, El Maasara, Tora El Asmant, Kozzika, Tora El Balad, Thakanat El Maadi, Maadi, Hadayek El Maadi, Dar El Salam, El Zahraa, Mar Girgis, El Malek El Saleh, Sayeda Zeinab, Saad Zaghloul, Sadat, Nasser, Orabi, Al Shohadaa, Ghamra, El Demerdash, Manshiet El Sadr, Kobri El Qobba, Hammamat El Qobba, Saray El Qobba, Hadayek El Zaitoun, Helmeyet El Zaitoun, El Matareyya, Ain Shams, Ezbet El Nakhl, El Marg, New El Marg"),
     "2": s("Shubra El Kheima, Koliet El Zeraa, Mezallat, Khalafawy, St Teresa, Rod El Farag, Massara, Al Shohadaa, Attaba, Mohamed Naguib, Sadat, Opera, Dokki, El Bohooth, Cairo University, Faisal, Giza, Omm El Misryeen, Sakiat Mekki, El Mounib"),
-    # الخط التالت بيتفرع بعد الكيت كات
     "3A": L3 + s("Sudan, Imbaba, El Bohy, El Qawmia, Ring Road, Rod El Farag Axis"),
     "3B": L3 + s("Tawfikia, Wadi El Nil, Gamat El Dowal, Boulak El Dakrour, Cairo University"),
 }
 
 def build_graph():
-    graph = {}  # (station, line) -> neighbours
+    graph = {}
     for line, stations in LINES.items():
         for a, b in zip(stations, stations[1:]):
             graph.setdefault((a, line), []).append((b, line))
@@ -29,7 +28,6 @@ def build_graph():
 GRAPH = build_graph()
 
 def find_route(start, end, mode="time"):
-    """mode: 'time' أسرع وقت، 'stations' أقل محطات"""
     if not any(st == start for st, _ in GRAPH) or not any(st == end for st, _ in GRAPH):
         raise ValueError("محطة غير موجودة")
 
